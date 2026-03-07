@@ -1,20 +1,16 @@
 using UnityEngine;
 
-public class BoxMover : MonoBehaviour
+public class Conveyor : MonoBehaviour
 {
-    public float speed = 0.5f;
-    private Rigidbody rb;
+    public float speed = 2f;
 
-    void Start()
+    void OnCollisionStay(Collision collision)
     {
-        rb = GetComponent<Rigidbody>();
-    }
+        Rigidbody rb = collision.rigidbody;
 
-    void FixedUpdate()
-    {
         if (rb != null)
         {
-            rb.linearVelocity = new Vector3(-speed, rb.linearVelocity.y, rb.linearVelocity.z);
+            rb.linearVelocity = new Vector3(speed, rb.linearVelocity.y, 0);
         }
     }
 }
