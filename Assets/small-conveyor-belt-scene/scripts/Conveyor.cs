@@ -3,14 +3,18 @@ using UnityEngine;
 public class Conveyor : MonoBehaviour
 {
     public float speed = 2f;
-
-    void OnCollisionStay(Collision collision)
+    public Rigidbody rb;
+    private bool isMoving = true;
+    void Update()
     {
-        Rigidbody rb = collision.rigidbody;
-
-        if (rb != null)
+        if (rb != null && isMoving)
         {
-            rb.linearVelocity = new Vector3(speed, rb.linearVelocity.y, 0);
+            rb.linearVelocity = new Vector3(rb.linearVelocity.x, rb.linearVelocity.y, (speed * 100)*Time.deltaTime );
         }
+    }
+
+    public void StopConveyor()
+    {
+        isMoving = false;
     }
 }
