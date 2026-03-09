@@ -15,7 +15,6 @@ public class BoxSpawner : MonoBehaviour
     {
         reportsRef = FirebaseDatabase.DefaultInstance
             .RootReference
-            .Child("reports")
             .Child(REPORT_ID);
 
         reportsRef
