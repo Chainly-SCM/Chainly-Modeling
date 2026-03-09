@@ -20,3 +20,6 @@ obj/
 *.mdb
 *.opendb
 *.VC.db
+
+Assets/Firebase/Plugins/
+Assets/Firebase/Plugins.meta

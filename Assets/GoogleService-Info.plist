@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+	<key>API_KEY</key>
+	<string>AIzaSyAeJQ8HOmRaTggF3WQTwO5q1hIo_J0sOZc</string>
+	<key>GCM_SENDER_ID</key>
+	<string>362846304463</string>
+	<key>PLIST_VERSION</key>
+	<string>1</string>
+	<key>BUNDLE_ID</key>
+	<string>com.chainly</string>
+	<key>PROJECT_ID</key>
+	<string>chainly-f4afa</string>
+	<key>STORAGE_BUCKET</key>
+	<string>chainly-f4afa.firebasestorage.app</string>
+	<key>IS_ADS_ENABLED</key>
+	<false></false>
+	<key>IS_ANALYTICS_ENABLED</key>
+	<false></false>
+	<key>IS_APPINVITE_ENABLED</key>
+	<true></true>
+	<key>IS_GCM_ENABLED</key>
+	<true></true>
+	<key>IS_SIGNIN_ENABLED</key>
+	<true></true>
+	<key>GOOGLE_APP_ID</key>
+	<string>1:362846304463:ios:78aee95b7314e124dd5fba</string>
+	<key>DATABASE_URL</key>
+	<string>https://chainly-f4afa-default-rtdb.europe-west1.firebasedatabase.app</string>
+</dict>
+</plist>
