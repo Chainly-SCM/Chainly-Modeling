@@ -15,11 +15,14 @@ public class PusherTrigger : MonoBehaviour
         if (other.CompareTag("BoxDefect"))
         {
             //isPushing = true;
-            Debug.Log("Pusher triggered by BoxDefect");
+            //Debug.Log("Pusher triggered by BoxDefect");
             animator.SetTrigger("isPushing");
             onDefect.Raise();
 
+            Renderer renderer = other.GetComponent<Renderer>();
+            renderer.material.color = new Color32(139, 0, 0, 255);
             
+            Destroy(other.gameObject, 2f);
         }
     }
 

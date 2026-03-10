@@ -3,7 +3,11 @@ using Firebase.Database;
 
 public class BoxSpawner : MonoBehaviour
 {
-    public GameObject boxPrefab;
+    [Header("Prefabs")]
+    public GameObject normalBoxPrefab;
+    public GameObject defectBoxPrefab;
+
+    [Header("Spawn")]
     public Transform spawnPoint;
 
     private const string REPORT_ID = "12";
@@ -42,7 +46,8 @@ public class BoxSpawner : MonoBehaviour
 
     private void SpawnBox(bool isDefect)
     {
-        GameObject box = Instantiate(boxPrefab, spawnPoint.position, spawnPoint.rotation);
-        box.tag = isDefect ? "BoxDefect" : "Box";
+        GameObject prefabToSpawn = isDefect ? defectBoxPrefab : normalBoxPrefab;
+
+        Instantiate(prefabToSpawn, spawnPoint.position, spawnPoint.rotation);
     }
 }
