@@ -979,7 +979,8 @@ PrefabInstance:
       value: Scanner
       objectReference: {fileID: 0}
     m_RemovedComponents: []
-    m_RemovedGameObjects: []
+    m_RemovedGameObjects:
+    - {fileID: 65702495048144492, guid: 3ab16e1cd043a6f49a4e6c981edbcc0f, type: 3}
     m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 3ab16e1cd043a6f49a4e6c981edbcc0f, type: 3}
