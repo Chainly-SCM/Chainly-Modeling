@@ -6,12 +6,10 @@ using Firebase.Database;
 
 public class BoxSpawner : MonoBehaviour
 {
-    [Header("Prefabs")]
-    public GameObject normalBoxPrefab;
+    [Header("Prefabs")] public GameObject normalBoxPrefab;
     public GameObject defectBoxPrefab;
 
-    [Header("Spawn")]
-    public Transform spawnPoint;
+    [Header("Spawn")] public Transform spawnPoint;
 
 #if !UNITY_WEBGL
     private const string REPORT_ID = "12";
@@ -25,7 +23,8 @@ public class BoxSpawner : MonoBehaviour
 #if !UNITY_WEBGL
         reportsRef = FirebaseDatabase.DefaultInstance
             .RootReference
-            .Child(REPORT_ID);
+            .Child(REPORT_ID)
+            .Child("defect");
 
         reportsRef
             .LimitToLast(1)
@@ -59,6 +58,7 @@ public class BoxSpawner : MonoBehaviour
 
         Instantiate(prefabToSpawn, spawnPoint.position, spawnPoint.rotation);
     }
+
     public void ReceiveBox(string defectValue)
     {
         bool isDefect = defectValue == "true";
