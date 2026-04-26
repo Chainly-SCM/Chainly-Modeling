@@ -11,6 +11,9 @@ public class BoxSpawner : MonoBehaviour
 
     [Header("Spawn")] public Transform spawnPoint;
 
+    private float currentSpeed = 50f;
+    public Conveyor conveyor;
+
 #if !UNITY_WEBGL
     private const string REPORT_ID = "12";
     private DatabaseReference reportsRef;
@@ -59,9 +62,22 @@ public class BoxSpawner : MonoBehaviour
         Instantiate(prefabToSpawn, spawnPoint.position, spawnPoint.rotation);
     }
 
+
+    public void SetSpeed(string speedValue)
+    {
+        if (float.TryParse(speedValue, out float newSpeed))
+        {
+            conveyor.speed = newSpeed;
+
+            Debug.Log("Conveyor Speed Updated To: " + conveyor.speed);
+        }
+    }
+
     public void ReceiveBox(string defectValue)
     {
         bool isDefect = defectValue == "true";
         SpawnBox(isDefect);
     }
+
+
 }
