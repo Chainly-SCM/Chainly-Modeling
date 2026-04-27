@@ -12,7 +12,7 @@ public class BoxSpawner : MonoBehaviour
     [Header("Spawn")] public Transform spawnPoint;
 
 #if !UNITY_WEBGL
-    private const string REPORT_ID = "12";
+    private const string REPORT_ID = "chainly";
     private DatabaseReference reportsRef;
 #endif
 
@@ -24,7 +24,7 @@ public class BoxSpawner : MonoBehaviour
         reportsRef = FirebaseDatabase.DefaultInstance
             .RootReference
             .Child(REPORT_ID)
-            .Child("defect");
+            .Child("detections");
 
         reportsRef
             .LimitToLast(1)

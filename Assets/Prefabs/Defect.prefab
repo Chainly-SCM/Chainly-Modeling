@@ -154,7 +154,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: c155535b85953694691cb1180200431f, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Conveyor
-  speed: 10
+  speed: 18
   rb: {fileID: 2783958991242406623}
 --- !u!114 &1043568043598850137
 MonoBehaviour:

@@ -12,12 +12,12 @@ public class MachineController : MonoBehaviour
 
     [Header("Alarm Settings")] public AudioClip alarmClip;
     private AudioSource audioSource;
-    public float alarmDelay = 2f;
+    public float alarmDelay = 1.5f;
 
     [Header("Alarm Message")] public GameObject alarmBackground;
     public TextMeshProUGUI alarmText;
 
-    private const string REPORT_ID = "12";
+    private const string REPORT_ID = "chainly";
 
     private DatabaseReference rootRef;
     private DatabaseReference controlRef;
@@ -43,7 +43,7 @@ public class MachineController : MonoBehaviour
             alarmText.gameObject.SetActive(false);
 
         rootRef = FirebaseDatabase.DefaultInstance.RootReference;
-        controlRef = rootRef.Child(REPORT_ID).Child("control");
+        controlRef = rootRef.Child(REPORT_ID).Child("session_info").Child("control");
     }
 
     public void RegisterDefect(bool isDefect)
@@ -112,6 +112,7 @@ public class MachineController : MonoBehaviour
             controlRef = FirebaseDatabase.DefaultInstance
                 .RootReference
                 .Child(REPORT_ID)
+                .Child("session_info")
                 .Child("control");
         }
 
