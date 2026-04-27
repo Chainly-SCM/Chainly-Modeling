@@ -1,26 +1,34 @@
 using UnityEngine;
-using Firebase.Database;
 using TMPro;
 using System.Collections;
+
+#if !UNITY_WEBGL
+using Firebase.Database;
+#endif
 
 public class MachineController : MonoBehaviour
 {
     public static MachineController Instance;
 
-    [Header("Defect Counter")] public int maxConsecutiveDefects = 3;
+    [Header("Defect Counter")]
+    public int maxConsecutiveDefects = 3;
     private int consecutiveDefects = 0;
 
-    [Header("Alarm Settings")] public AudioClip alarmClip;
+    [Header("Alarm Settings")]
+    public AudioClip alarmClip;
     private AudioSource audioSource;
     public float alarmDelay = 1.5f;
 
-    [Header("Alarm Message")] public GameObject alarmBackground;
+    [Header("Alarm Message")]
+    public GameObject alarmBackground;
     public TextMeshProUGUI alarmText;
 
-    private const string REPORT_ID = "chainly";
+    private const string REPORT_ID = "12";
 
+#if !UNITY_WEBGL
     private DatabaseReference rootRef;
     private DatabaseReference controlRef;
+#endif
 
     private bool machineStopped = false;
     private bool alarmTriggered = false;
@@ -42,8 +50,10 @@ public class MachineController : MonoBehaviour
         if (alarmText != null)
             alarmText.gameObject.SetActive(false);
 
+#if !UNITY_WEBGL
         rootRef = FirebaseDatabase.DefaultInstance.RootReference;
         controlRef = rootRef.Child(REPORT_ID).Child("session_info").Child("control");
+#endif
     }
 
     public void RegisterDefect(bool isDefect)
@@ -51,9 +61,7 @@ public class MachineController : MonoBehaviour
         if (machineStopped || alarmTriggered) return;
 
         if (isDefect)
-        {
             consecutiveDefects++;
-        }
         else
         {
             consecutiveDefects = 0;
@@ -107,6 +115,7 @@ public class MachineController : MonoBehaviour
 
     private void SendMachineStatus(string status)
     {
+#if !UNITY_WEBGL
         if (controlRef == null)
         {
             controlRef = FirebaseDatabase.DefaultInstance
@@ -117,6 +126,7 @@ public class MachineController : MonoBehaviour
         }
 
         controlRef.Child("machine_status").SetValueAsync(status);
+#endif
     }
 
     public void ResetMachine()

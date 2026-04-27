@@ -9,7 +9,7 @@ public class Conveyor : MonoBehaviour
     {
         if (rb != null && isMoving)
         {
-            rb.linearVelocity = new Vector3(rb.linearVelocity.x, rb.linearVelocity.y, (speed * 100)*Time.deltaTime );
+            rb.linearVelocity = new Vector3(rb.linearVelocity.x, rb.linearVelocity.y, speed);
         }
     }
 
