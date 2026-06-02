@@ -67,9 +67,14 @@ public class BoxSpawner : MonoBehaviour
     {
         if (float.TryParse(speedValue, out float newSpeed))
         {
-            conveyor.speed = newSpeed;
+            Conveyor[] boxes = FindObjectsOfType<Conveyor>();
 
-            Debug.Log("Conveyor Speed Updated To: " + conveyor.speed);
+            foreach (Conveyor box in boxes)
+            {
+                box.speed = newSpeed;
+            }
+
+            Debug.Log("All Boxes Speed Updated To: " + newSpeed);
         }
     }
 
